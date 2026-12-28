@@ -63,8 +63,6 @@
         <span>{{ fill(repo.language, "language", id ~ ": language") }}</span>
         {% if repo.url %}
         <span class="teal">View repo ↗</span>
-        {% else %}
-        {{ fill("", "Repo link", id ~ ": link") }}
         {% endif %}
       </div>
     </{{ tag }}>

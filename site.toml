@@ -36,7 +36,8 @@ botryzen_before = ""
 botryzen_after = ""
 portrait = ""
 
-# Cards under "My Other Projects". A blank value shows as a placeholder.
+# Cards under "My Other Projects". A blank `url` gives a card
+# with no link; other blanks show as placeholders.
 [[repos]]
 name = "life-tracker"
 description = "Tracks workouts, weight, to-dos and habits, and turns the distance you log into virtual walks like Te Araroa."
@@ -44,10 +45,10 @@ language = "TypeScript"
 url = "https://github.com/NyoomNyoom/life-tracker"
 
 [[repos]]
-name = "MTG Card tracker"
-description = "A Magic: The Gathering life counter and card collection app, built with .NET MAUI. Still in progress."
-language = "C#"
-url = "https://github.com/NyoomNyoom/MTG-Card-tracker"
+name = "Fog of Map"
+description = "A Flutter app for iOS and Android that maps the roads you’ve driven, lighting them up through the fog as you go. Still in progress."
+language = "Dart"
+url = ""
 
 [[repos]]
 name = "ConnectFourAI"

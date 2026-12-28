@@ -1,0 +1,25 @@
+{# A link that turns into a marked, unclickable label while its target is blank. #}
+{% macro link(url, text, label, class="") %}
+{% if url %}
+<a class="{{ class }}" href="{{ url }}">{{ text }}</a>
+{%- else %}
+{{ note(label) }}<span class="{{ class }} no-link">{{ text }} <span class="ph">[link to come]</span></span>
+{%- endif %}
+{% endmacro %}
+
+{# An image, or a marked empty frame while there is no file. #}
+{% macro picture(src, alt, placeholder, label, class="") %}
+{% if src %}
+<img class="shot {{ class }}" src="{{ src }}" alt="{{ alt }}">
+{%- else %}
+{{ note(label) }}<div class="shot shot-empty {{ class }}"><span class="ph">[{{ placeholder }}]</span></div>
+{%- endif %}
+{% endmacro %}
+
+{% macro chips(items) %}
+<ul class="chips">
+{% for item in items %}
+  <li>{{ item }}</li>
+{% endfor %}
+</ul>
+{% endmacro %}

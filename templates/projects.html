@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Projects · Jackson North{% endblock %}
+{% block description %}Things Jackson North has designed, built and shipped, including Pihi, learning-story tracking for NZ early childhood centres.{% endblock %}
+{% block main %}
+<header class="wrap page-head">
+  <div class="dot projects-dot-a" aria-hidden="true"></div>
+  <div class="dot projects-dot-b" aria-hidden="true"></div>
+  <h1>Projects</h1>
+  <p class="intro">Things I’ve designed, built and shipped. Pihi is my main project; the rest of my code lives on GitHub.</p>
+</header>
+
+<section class="dots-pink">
+  <div class="wrap section">
+    <div class="split split-stretch">
+      <div class="panel stack">
+        <h2 class="h-pop h-pop-big">Pihi</h2>
+        <p class="lead">Learning-story tracking for NZ early childhood centres, so no tamaiti falls through the cracks.</p>
+        <div class="buttons push-down">
+          <a class="btn btn-teal btn-shadow-ink" href="https://pihi.nz">Visit pihi.nz ↗</a>
+        </div>
+      </div>
+      <div class="taped tilt-r">
+        {{ ui.picture(images.pihi_dashboard, "The Pihi dashboard", "Pihi dashboard screenshot", "Pihi dashboard screenshot (Projects)") }}
+      </div>
+    </div>
+
+    <div class="cards cards-tight pihi-facts">
+      <div class="card">
+        <h3 class="big pink">The problem</h3>
+        <p>Kaiako write learning stories for every child, but across rooms and busy terms it’s hard to see who’s been missed. Storypark holds the stories — nothing kept count.</p>
+      </div>
+      <div class="card">
+        <h3 class="big teal">What it does</h3>
+        <ul class="ticks">
+          <li>Story counters per child, linked to Storypark</li>
+          <li>Learning goals for each child</li>
+          <li>Centre calendar with events and birthdays</li>
+          <li>Classrooms, teacher invites and admin roles</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 class="big">How it’s built</h3>
+        <p>Firebase Hosting and Firestore behind a Cloudflare domain. Google or email sign-in, and role-based access so each centre can have several admins.</p>
+        {{ ui.chips(["Firebase", "Firestore", "Cloudflare"]) }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="head-row">
+    <h2 class="h-lg">My Other Projects</h2>
+    <a class="btn" href="{{ contact.github_url }}">github.com/{{ contact.github_handle }} ↗</a>
+  </div>
+  <div class="cards cards-tilt">
+    {% for repo in repos %}
+    {% set id = repo.name or "Repo card " ~ loop.index %}
+    {% set tag = "a" if repo.url else "div" %}
+    <{{ tag }} class="card repo tape{% if not repo.name %} card-blank{% endif %}"{% if repo.url %} href="{{ repo.url }}"{% endif %}>
+      <h3>{{ fill(repo.name, "Repo name", id ~ ": name") }}</h3>
+      <p>{{ fill(repo.description, "One-line description", id ~ ": description") }}</p>
+      <div class="repo-foot">
+        <span>{{ fill(repo.language, "language", id ~ ": language") }}</span>
+        {% if repo.url %}
+        <span class="teal">View repo ↗</span>
+        {% else %}
+        {{ fill("", "Repo link", id ~ ": link") }}
+        {% endif %}
+      </div>
+    </{{ tag }}>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

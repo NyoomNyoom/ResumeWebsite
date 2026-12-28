@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Jackson North · Software developer in Ōtautahi Christchurch{% endblock %}
+{% block description %}Jackson North is a software developer in Ōtautahi Christchurch who builds data tools and web apps, and redesigns websites for small NZ businesses.{% endblock %}
+{% block main %}
+<header class="wrap hero">
+  <div class="hero-name">
+    <div class="dot hero-dot-a" aria-hidden="true"></div>
+    <div class="dot hero-dot-b" aria-hidden="true"></div>
+    <div class="dot hero-dot-c" aria-hidden="true"></div>
+    <h1>Jackson<br>North</h1>
+    <p class="hero-badge">Software<br>developer<br>in Ōtautahi</p>
+  </div>
+  <div class="stack hero-text">
+    <p class="lead lead-big">I build tools that tidy up data — and websites that do small businesses justice.</p>
+    <p class="soft">I’m a Data Operator &amp; Software Developer at Datastar, working across Python, AWS and data engineering. On the side I run Pihi, a SaaS for early childhood centres, and redesign websites for small NZ businesses.</p>
+    <div class="buttons">
+      <a class="btn btn-ink" href="projects.html">See my projects</a>
+      <a class="btn" href="redesigns.html">Need a new website?</a>
+    </div>
+    <p class="note tape tape-slant"><strong>Currently:</strong> building Pihi and taking on website redesigns</p>
+  </div>
+</header>
+
+<div class="ribbon">
+  <ul>
+    {% for skill in ["Python", "AWS", "Data engineering", "Firebase", "Automation", "Web design", "C#", "HTML & CSS"] %}
+    <li>{{ skill }}</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<section class="wrap section">
+  <h2 class="h-lg">Three things I do well</h2>
+  <div class="cards cards-tilt">
+    <a class="card tape" href="about.html">
+      <span class="num" aria-hidden="true">01</span>
+      <h3>Software &amp; automation</h3>
+      <p>Python scripts, data pipelines and AWS infrastructure that keep data flowing without anyone babysitting them.</p>
+      <span class="more">My experience →</span>
+    </a>
+    <a class="card tape" href="projects.html">
+      <span class="num" aria-hidden="true">02</span>
+      <h3>Web apps</h3>
+      <p>Full products from sign-in to data model — like Pihi, my SaaS for early childhood centres, built on Firebase.</p>
+      <span class="more">See projects →</span>
+    </a>
+    <a class="card tape" href="redesigns.html">
+      <span class="num" aria-hidden="true">03</span>
+      <h3>Website redesigns</h3>
+      <p>Modernising small-business websites so they look current, work on phones and stay easy for the owner to edit.</p>
+      <span class="more">Redesigns &amp; pricing →</span>
+    </a>
+  </div>
+</section>
+
+<section class="dots-pink">
+  <div class="wrap section split">
+    <div class="panel stack">
+      <h2 class="h-pop">Pihi</h2>
+      <p class="kicker teal">My largest project</p>
+      <p class="lead">Keeps count of learning stories at NZ early childhood centres, so no tamaiti falls through the cracks.</p>
+      <p class="soft">Designed, built and run by me — from the Firestore data model to teacher invites and the centre calendar.</p>
+      <div class="buttons">
+        <a class="btn btn-teal" href="https://pihi.nz">Visit pihi.nz ↗</a>
+        <a class="btn" href="projects.html">How I built it</a>
+      </div>
+    </div>
+    <div class="taped tilt-r">
+      {{ ui.picture(images.pihi_home, "Pihi, the learning-story tracker", "Pihi screenshot", "Pihi screenshot (home page)") }}
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <p class="shout">Website redesign &amp; modernisation</p>
+  <div class="split">
+    <div class="stack">
+      <h2 class="h-sm">Is your website letting your business down?</h2>
+      <p class="soft">I recently redesigned the site for Botryzen, a Dunedin maker of natural fungicides — keeping their brand, adding content their team can edit, and setting up an online store. Every project is quoted at a fixed price per stage.</p>
+      <div class="buttons">
+        <a class="btn btn-ink btn-shadow-teal" href="redesigns.html#case-study">See the Botryzen redesign</a>
+        <span class="price-note">Redesigns from {{ fill(prices.refresh, "PRICE", "Price: Refresh") }}</span>
+      </div>
+    </div>
+    <div class="before-after">
+      <figure class="tilt-l">
+        {{ ui.picture(images.botryzen_before, "Botryzen’s old home page", "Before", "Botryzen screenshot: before") }}
+        <figcaption>Before</figcaption>
+      </figure>
+      <figure class="tilt-r after">
+        {{ ui.picture(images.botryzen_after, "Botryzen’s new home page", "After", "Botryzen screenshot: after") }}
+        <figcaption>After</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+{% endblock %}

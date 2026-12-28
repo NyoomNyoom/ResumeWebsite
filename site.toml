@@ -1,0 +1,57 @@
+# Everything on the site that is still to be filled in lives here.
+# `python build.py` lists every blank value. A blank email, résumé or Botryzen
+# quote is left off the site; anything else blank shows a marked [placeholder].
+
+[contact]
+email = ""             # shown on Contact and in the footer
+linkedin_url = "https://www.linkedin.com/in/jackson-north-b33740277"
+linkedin_handle = "Jackson North"   # the text shown for the link
+github_url = "https://github.com/NyoomNyoom"
+github_handle = "NyoomNyoom"
+
+[form]
+# Address the contact form posts to. It must accept a cross-site form POST and
+# answer with JSON (for example a Formspree form URL). While this is blank, the
+# form tells visitors that nothing was sent.
+endpoint = ""
+
+[resume]
+pdf = ""               # put the file in static/ and write its name, e.g. "resume.pdf"
+
+[prices]                       # NZD, shown exactly as written
+refresh = "from $1,500"        # also on the home page: "Website refreshes ..."
+refresh_pages = "5"            # "Up to N distinct pages restyled"
+full_redesign = "from $3,000"
+rebuild_shop = "from $5,000"
+
+[text]
+botryzen_quote = ""
+stage_timeframe = "Each stage usually takes one to two weeks."
+
+# Images: put files in static/images/ and write e.g. "images/pihi.png".
+[images]
+pihi_home = "images/pihi-home.png"
+pihi_dashboard = "images/pihi-dashboard.png"
+botryzen_before = ""
+botryzen_after = ""
+portrait = ""
+
+# Cards under "My Other Projects". A blank `url` gives a card
+# with no link; other blanks show as placeholders.
+[[repos]]
+name = "life-tracker"
+description = "Tracks workouts, weight, to-dos and habits, and turns the distance you log into virtual walks like Te Araroa."
+language = "TypeScript"
+url = "https://github.com/NyoomNyoom/life-tracker"
+
+[[repos]]
+name = "Fog of Map"
+description = "A Flutter app for iOS and Android that maps the roads you’ve driven, lighting them up through the fog as you go. Still in progress."
+language = "Dart"
+url = ""
+
+[[repos]]
+name = "ConnectFourAI"
+description = "Connect Four with a command-line version, a simple computer opponent and tests around the game logic."
+language = "Python"
+url = "https://github.com/NyoomNyoom/ConnectFourAI"

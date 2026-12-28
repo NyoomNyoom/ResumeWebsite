@@ -1,0 +1,16 @@
+# Build settings for AWS Amplify Hosting: build the site, publish dist/.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - pyenv global 3.11  # build.py needs 3.11 or newer; the default is older
+        - python -m venv .venv
+        - .venv/bin/pip install -r requirements.txt
+    build:
+      commands:
+        - .venv/bin/python build.py
+  artifacts:
+    baseDirectory: dist
+    files:
+      - "**/*"

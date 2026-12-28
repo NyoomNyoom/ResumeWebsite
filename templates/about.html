@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}About & résumé · Jackson North{% endblock %}
+{% block description %}Jackson North’s experience, education and toolkit: Python automation, AWS and web development in Ōtautahi Christchurch.{% endblock %}
+{% block main %}
+<header class="wrap about-head split">
+  <div class="polaroid-area">
+    <div class="dot about-dot-a" aria-hidden="true"></div>
+    <div class="dot about-dot-b" aria-hidden="true"></div>
+    <figure class="polaroid tape tape-teal">
+      {{ ui.picture(images.portrait, "Jackson North", "Photo of you", "Photo of you") }}
+      <figcaption>Ōtautahi Christchurch</figcaption>
+    </figure>
+  </div>
+  <div class="stack">
+    <h1>Kia ora, <br>I’m Jackson.</h1>
+    <p class="lead">I’m a software developer who likes turning repetitive, messy work into things that run themselves.</p>
+    <p class="soft">I studied Computer Science at the University of Otago and now work at Datastar as a Data Operator &amp; Software Developer, building Python automation and AWS infrastructure. Outside work I’m building Pihi and redesigning websites for small businesses. I’m energetic, go-getting and willing to see things through to the end.</p>
+    <div class="buttons">
+      {{ ui.optional_link(resume.pdf, "Download résumé (PDF)", "Résumé PDF", "btn btn-ink") }}
+      {{ ui.link(contact.linkedin_url, "LinkedIn ↗", "LinkedIn link", "btn") }}
+    </div>
+  </div>
+</header>
+
+<section class="white">
+  <div class="wrap section experience">
+    <div>
+      <h2 class="h-lg">Experience</h2>
+      {% if resume.pdf %}
+      <p class="soft">The short version. The PDF has the details.</p>
+      {% endif %}
+    </div>
+    <div class="jobs">
+      <article>
+        <p class="when">Jun 2025 — now</p>
+        <div>
+          <h3>Data Operator &amp; Software Developer</h3>
+          <p class="where">Datastar · Christchurch</p>
+          <ul class="ticks">
+            <li>Python automation and data pipelines on AWS — Lambda, S3, EventBridge and DynamoDB</li>
+            <li>Monitoring and validation tools for automated data runs</li>
+            <li>Maintaining an ETL pipeline with an RDS database and a Lambda API</li>
+            <li>Building reliable scrapers and API reporters</li>
+          </ul>
+        </div>
+      </article>
+      <article>
+        <p class="when">2026 — now</p>
+        <div>
+          <h3>Freelance web designer &amp; developer</h3>
+          <p class="where">Self-employed</p>
+          <ul class="ticks">
+            <li>Full redesign and online store for Botryzen, delivered in three fixed-price stages</li>
+            <li>Owner-editable custom code blocks on Squarespace</li>
+          </ul>
+        </div>
+      </article>
+      <article>
+        <p class="when">2026 — now</p>
+        <div>
+          <h3>Founder &amp; developer, Pihi</h3>
+          <p class="where">pihi.nz</p>
+          <ul class="ticks">
+            <li>Designed and built a SaaS for NZ early childhood centres on Supabase and Vercel</li>
+            <li>Role-based multi-admin centres, teacher invites and a per-centre calendar</li>
+          </ul>
+        </div>
+      </article>
+      <article class="education">
+        <p class="when">2023</p>
+        <div>
+          <h3>BSc, Computer Science</h3>
+          <p class="where">University of Otago · Dunedin</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="dots-pink toolkit">
+  <div class="wrap section">
+    <h2 class="h-boxed">Toolkit</h2>
+    <div class="cards cards-tools cards-tilt">
+      {% for title, items in [
+        ("Languages", ["Python", "C#", "HTML", "CSS"]),
+        ("Cloud & data", ["AWS Lambda", "S3", "EventBridge", "DynamoDB", "EC2", "Supabase", "Firestore"]),
+        ("Web", ["Vercel", "Firebase Hosting", "Squarespace", "Cloudflare", "Responsive design"]),
+        ("Systems", ["Linux admin", "Windows admin", "Automation", "Git"]),
+      ] %}
+      <div class="card tape tape-left">
+        <h3>{{ title }}</h3>
+        {{ ui.chips(items) }}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

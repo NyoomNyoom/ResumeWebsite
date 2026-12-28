@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}Website redesigns · Jackson North{% endblock %}
+{% block description %}Website redesigns for small NZ businesses: your brand kept, built for phones, and set up so you can edit it yourself. Fixed price per stage.{% endblock %}
+{% block main %}
+<header class="wrap page-head redesigns-head">
+  <div class="dot redesigns-dot-a" aria-hidden="true"></div>
+  <div class="dot redesigns-dot-b" aria-hidden="true"></div>
+  <h1>Make your website as good as your business.</h1>
+  <p class="intro">I redesign websites for small NZ businesses — keeping the brand your customers recognise, making it work properly on phones, and setting it up so you can edit it yourself.</p>
+  <div class="buttons">
+    <a class="btn btn-ink" href="contact.html">Get a quote</a>
+    <a class="btn" href="#pricing">See pricing</a>
+  </div>
+</header>
+
+<section class="wrap section section-first">
+  <h2 class="h-md">What you get</h2>
+  <div class="cards cards-small cards-tilt">
+    {% for title, text in [
+      ("Your brand, refreshed", "An update that evolves what you have, not a stranger’s template."),
+      ("Edit it yourself", "Clearly marked text you can change without breaking the layout."),
+      ("Built for phones", "Layouts that work as well on a phone as on a desktop."),
+      ("Ready to sell", "Product pages, quote requests or a full online store."),
+      ("No surprise bills", "Work split into stages, each with a fixed price agreed up front."),
+    ] %}
+    <div class="card tape tape-left">
+      <h3>{{ title }}</h3>
+      <p>{{ text }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="case-study" class="dark">
+  <div class="wrap section">
+    <p class="shout pink">Case study</p>
+    <h2 class="h-case">Botryzen</h2>
+    <dl class="facts">
+      {% for term, value in [("Client", "Botryzen, Dunedin"), ("Industry", "Natural fungicides"), ("Platform", "Squarespace"), ("Year", "2026")] %}
+      <div><dt>{{ term }}</dt><dd>{{ value }}</dd></div>
+      {% endfor %}
+    </dl>
+
+    <div class="split split-top case-row">
+      <div>
+        <h3 class="h-sm">The brief</h3>
+        <p>Botryzen wanted a fresh design that kept their existing brand, better technical and product information, and a way to sell to home gardeners online — while their team stayed able to update the site.</p>
+      </div>
+      <div>
+        <h3 class="h-sm">The approach</h3>
+        <p>I split the project into three stages, each with its own fixed price. New pages were built on unlinked copies, so the live site kept working until each one was approved.</p>
+      </div>
+    </div>
+
+    <div class="split split-top case-row">
+      <figure class="tilt-l">
+        {{ ui.picture(images.botryzen_before, "Botryzen’s old home page", "Before — old home page", "Botryzen screenshot: before") }}
+        <figcaption>Before</figcaption>
+      </figure>
+      <figure class="tilt-r after">
+        {{ ui.picture(images.botryzen_after, "Botryzen’s new home page", "After — new home page", "Botryzen screenshot: after") }}
+        <figcaption>After</figcaption>
+      </figure>
+    </div>
+
+    <ol class="stages case-row">
+      <li><h3>Visual redesign</h3><p>New home, about, history, product and contact pages. Every section is its own code block with editable text at the top, so staff can change wording safely.</p></li>
+      <li><h3>Technical content</h3><p>Quote-led product pages for horticultural growers, and a Research &amp; Trials library the client can add files to themselves.</p></li>
+      <li><h3>Online store</h3><p>A retail store for home-garden products at RRP, ready to switch on for launch.</p></li>
+    </ol>
+
+    <div class="{{ "quote " if text.botryzen_quote }}case-row">
+      {% if text.botryzen_quote %}
+      <blockquote>“{{ text.botryzen_quote }}”</blockquote>
+      {% else %}
+      {{ note("Botryzen quote (left off the site)") }}
+      {% endif %}
+      <a class="btn btn-white" href="https://botryzen.co.nz">Visit botryzen.co.nz ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2 class="h-md">How it works</h2>
+  <ol class="steps">
+    <li><h3>Chat</h3><p>We talk through your business, your current site and what it needs to do.</p></li>
+    <li><h3>Scope &amp; quote</h3><p>I break the work into stages, each with a fixed price.</p></li>
+    <li><h3>Design &amp; build</h3><p>New pages are built out of sight, and you review each one before it goes live.</p></li>
+    <li><h3>Launch &amp; hand over</h3><p>We go live, and I show you how to keep the content up to date.</p></li>
+  </ol>
+</section>
+
+<section id="pricing" class="dots-teal">
+  <div class="wrap section">
+    <div class="head-row">
+      <h2 class="h-pricing">Pricing</h2>
+      <span class="label">NZD · fixed price per stage</span>
+    </div>
+    <div class="cards">
+      <div class="card price">
+        <h3>Refresh</h3>
+        <p class="amount">{{ fill(prices.refresh, "PRICE", "Price: Refresh") }}</p>
+        <p>A modern look for your existing site, on the platform you already use.</p>
+        <ul class="ticks">
+          <li>Updated colours, type and spacing</li>
+          <li>Up to {{ fill(prices.refresh_pages, "N", "Number of pages in a Refresh") }} distinct pages restyled (10 near-identical pages count as one)</li>
+          <li>Phone-friendly layouts</li>
+        </ul>
+      </div>
+      <div class="card price price-main tape">
+        <h3>Full redesign</h3>
+        <p class="amount">{{ fill(prices.full_redesign, "PRICE", "Price: Full redesign") }}</p>
+        <p>What I did for Botryzen’s first stage: every key page rebuilt.</p>
+        <ul class="ticks">
+          <li>New layouts for every key page</li>
+          <li>Text you can edit without breaking layout</li>
+          <li>Built on unlinked pages, then launched</li>
+        </ul>
+      </div>
+      <div class="card price">
+        <h3>Rebuild + shop</h3>
+        <p class="amount">{{ fill(prices.rebuild_shop, "PRICE", "Price: Rebuild + shop") }}</p>
+        <p>A custom build or online store, planned and quoted stage by stage.</p>
+        <ul class="ticks">
+          <li>Online store or quote-request pages</li>
+          <li>Custom features, e.g. calculators</li>
+          <li>Help moving domains and hosting</li>
+        </ul>
+      </div>
+    </div>
+    <p class="after-cards">Need something that doesn’t fit a box? <a href="contact.html">Ask for a custom quote.</a></p>
+  </div>
+</section>
+
+<section class="wrap section split split-top">
+  <h2 class="h-md">Questions people ask</h2>
+  <div class="faq">
+    <details>
+      <summary>Do I have to change platforms?</summary>
+      <p>Not necessarily. I can redesign within Squarespace, or recommend a custom rebuild if your site has outgrown it.</p>
+    </details>
+    <details>
+      <summary>Will I be able to edit it myself?</summary>
+      <p>Yes. I set up clearly marked text areas so you can update wording without touching the layout.</p>
+    </details>
+    <details>
+      <summary>How is the work priced?</summary>
+      <p>I break the project into stages and quote a fixed price for each, so you know the cost before each stage starts.</p>
+    </details>
+    <details>
+      <summary>How long does it take?</summary>
+      <p>{{ fill(text.stage_timeframe, "Typical timeframe for each stage", "Typical timeframe for each stage") }}</p>
+    </details>
+  </div>
+</section>
+{% endblock %}

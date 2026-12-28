@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Contact · Jackson North{% endblock %}
+{% block description %}Get in touch with Jackson North about a website redesign, a role or Pihi.{% endblock %}
+{% block main %}
+<div class="wrap contact split split-top">
+  <div class="contact-intro">
+    <div class="dot contact-dot-a" aria-hidden="true"></div>
+    <div class="dot contact-dot-b" aria-hidden="true"></div>
+    <h1>Say<br>kia ora</h1>
+    <p class="intro">Whether it’s a website that needs a refresh, a role you think I’d suit, or a question about Pihi — send me a message.</p>
+    <dl class="ways">
+      {% if contact.email %}
+      <div><dt>Email</dt><dd><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></dd></div>
+      {% endif %}
+      <div>
+        <dt>LinkedIn</dt>
+        <dd>
+          {% if contact.linkedin_url %}
+          <a href="{{ contact.linkedin_url }}">{{ contact.linkedin_handle or "Profile" }} ↗</a>
+          {% else %}
+          {{ fill("", "LinkedIn handle", "LinkedIn link") }}
+          {% endif %}
+        </dd>
+      </div>
+      <div><dt>GitHub</dt><dd><a href="{{ contact.github_url }}">{{ contact.github_handle }} ↗</a></dd></div>
+      <div><dt>Based in</dt><dd>Ōtautahi Christchurch, NZ</dd></div>
+    </dl>
+  </div>
+
+  <div class="form-card tape tape-slant">
+    {# With no endpoint the button starts disabled, so that a visitor without
+       JavaScript can't submit into nowhere. site.js enables it and explains. #}
+    <form id="contact-form" method="post"{% if form.endpoint %} action="{{ form.endpoint }}"{% endif %}>
+      <h2 class="h-sm">Send a message</h2>
+      {% if not form.endpoint %}
+      <p class="form-note">{{ fill("", "Form not connected yet", "Contact form address (form.endpoint)") }} Messages can’t be sent from here for now.</p>
+      {% endif %}
+      <div class="field">
+        <label for="c-name">Your name</label>
+        <input id="c-name" name="name" type="text" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="c-email">Email</label>
+        <input id="c-email" name="email" type="email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="c-topic">What’s it about?</label>
+        <select id="c-topic" name="topic">
+          <option>A website redesign</option>
+          <option>A job or contract role</option>
+          <option>Pihi</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="c-msg">Message</label>
+        <textarea id="c-msg" name="message" rows="6" required></textarea>
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <button class="btn btn-ink" type="submit"{% if not form.endpoint %} disabled{% endif %}>Send message</button>
+    </form>
+    <div id="form-sent" class="form-sent" tabindex="-1" hidden>
+      <h2>Ngā mihi — got it.</h2>
+      <p class="soft">Thanks for getting in touch. I’ll reply to the email you gave as soon as I can.</p>
+      <button class="btn" type="button" id="send-another">Send another</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

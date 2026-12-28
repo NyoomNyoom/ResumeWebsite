@@ -1,0 +1,68 @@
+{% import "macros.html" as ui with context %}
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %}</title>
+<meta name="description" content="{% block description %}{% endblock %}">
+<meta name="theme-color" content="#F7F7F4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="nav-bar">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Jackson North
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" hidden>Menu</button>
+    <div class="nav-links" id="nav-links">
+      {% for id, text in [("index", "Home"), ("projects", "Projects"), ("redesigns", "Website redesigns"), ("about", "About & résumé")] %}
+      <a href="{{ id }}.html"{% if id == page %} aria-current="page"{% endif %}>{{ text }}</a>
+      {% endfor %}
+      <a class="nav-cta" href="contact.html"{% if page == "contact" %} aria-current="page"{% endif %}>Get in touch</a>
+    </div>
+  </nav>
+</div>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer>
+  {% if page != "contact" %}
+  <div class="cta">
+    <div class="wrap cta-inner">
+      <div>
+        <p class="kicker">Say kia ora</p>
+        <h2>Got a project, a role or an idea?</h2>
+      </div>
+      <div class="buttons">
+        <a class="btn btn-white" href="contact.html">Get in touch</a>
+        {{ ui.optional_link("mailto:" ~ contact.email if contact.email, contact.email, "Email address", "btn btn-ghost") }}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  <div class="base">
+    <div class="wrap base-inner">
+      <span>© {{ year }} Jackson North · Ōtautahi Christchurch, Aotearoa NZ</span>
+      <div class="base-links">
+        <a href="{{ contact.github_url }}">GitHub ↗</a>
+        {{ ui.link(contact.linkedin_url, "LinkedIn ↗", "LinkedIn link") }}
+        <a href="https://pihi.nz">pihi.nz ↗</a>
+        {{ ui.optional_link(resume.pdf, "Résumé PDF", "Résumé PDF") }}
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

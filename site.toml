@@ -30,8 +30,8 @@ stage_timeframe = "Each stage usually takes one to two weeks."
 
 # Images: put files in static/images/ and write e.g. "images/pihi.png".
 [images]
-pihi_home = ""
-pihi_dashboard = ""
+pihi_home = "images/pihi-home.png"
+pihi_dashboard = "images/pihi-dashboard.png"
 botryzen_before = ""
 botryzen_after = ""
 portrait = ""

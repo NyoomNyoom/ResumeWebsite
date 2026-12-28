@@ -104,8 +104,8 @@ a.btn:hover, button.btn:hover { transform: translate(-1px, -1px); }
 .tape-teal::before, .cards-tilt > .tape:nth-child(even)::before, .price-main::before { background: var(--teal); opacity: 0.6; }
 .taped { position: relative; }
 .taped::before, .taped::after { content: ""; position: absolute; z-index: 1; height: 27px; }
-.taped::before { top: -14px; left: 40px; width: 110px; background: var(--pink); opacity: 0.75; transform: rotate(-6deg); }
-.taped::after { right: 36px; bottom: -12px; width: 96px; background: var(--teal); opacity: 0.6; transform: rotate(5deg); }
+.taped::before { top: -17px; right: 24px; width: 100px; background: var(--pink); opacity: 0.75; transform: rotate(5deg); }
+.taped::after { left: 36px; bottom: -12px; width: 96px; background: var(--teal); opacity: 0.6; transform: rotate(-5deg); }
 
 .panel { padding: clamp(24px, 4vw, 36px); background: var(--paper); border: 2px solid var(--ink); }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px; }
@@ -140,7 +140,8 @@ a.card:nth-child(even):hover { box-shadow: 6px 6px 0 var(--teal); }
 .chips li { padding: 4px 12px; border: 2px solid var(--ink); font-size: 14px; font-weight: 600; }
 
 /* Pictures */
-.shot { width: 100%; min-height: 380px; background: #fff; border: 2px solid var(--ink); object-fit: cover; object-position: top; }
+.shot { width: 100%; min-height: 380px; background: #fff; border: 2px solid var(--ink); object-fit: cover; object-position: left top; }
+.taped .shot { height: 100%; }
 .shot-empty { display: flex; align-items: center; justify-content: center; padding: 16px; font-size: 14px; text-align: center; }
 figcaption { margin-top: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .after .shot { border-color: var(--pink); box-shadow: 5px 5px 0 var(--pink); }

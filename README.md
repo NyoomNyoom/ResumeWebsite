@@ -17,7 +17,8 @@ Then open http://localhost:8000. `dist/` is the finished site and works on any s
 ## Fill in the gaps
 
 Prices, contact details, links, images and a few lines of text are set in `site.toml`.
-Blank ones show on the site as marked `[placeholders]`, and `python build.py` lists them all.
+`python build.py` lists every blank one. A blank email, résumé or Botryzen quote is left off the
+site; anything else blank shows as a marked `[placeholder]`.
 Run `python build.py --strict` before going live: it fails while anything is missing.
 
 Page wording is in `templates/`, styles are in `static/style.css`.

@@ -1,11 +1,11 @@
 # Everything on the site that is still to be filled in lives here.
-# Leave a value as "" and the site shows a clearly marked [placeholder];
-# `python build.py` lists every blank one.
+# `python build.py` lists every blank value. A blank email, résumé or Botryzen
+# quote is left off the site; anything else blank shows a marked [placeholder].
 
 [contact]
 email = ""             # shown on Contact and in the footer
-linkedin_url = ""      # full https://www.linkedin.com/in/... address
-linkedin_handle = ""   # the text shown next to it
+linkedin_url = "https://www.linkedin.com/in/jackson-north-b33740277"
+linkedin_handle = "Jackson North"   # the text shown for the link
 github_url = "https://github.com/NyoomNyoom"
 github_handle = "NyoomNyoom"
 
@@ -18,17 +18,15 @@ endpoint = ""
 [resume]
 pdf = ""               # put the file in static/ and write its name, e.g. "resume.pdf"
 
-[prices]               # NZD, e.g. "$1,200"
-refresh = ""           # also used for "Redesigns from ..." on the home page
-refresh_pages = ""     # "Up to N pages restyled"
-full_redesign = ""
-rebuild_shop = ""      # shown as "from ..."
+[prices]                       # NZD, shown exactly as written
+refresh = "from $1,500"        # also on the home page: "Website refreshes ..."
+refresh_pages = "5"            # "Up to N distinct pages restyled"
+full_redesign = "from $3,000"
+rebuild_shop = "from $5,000"
 
 [text]
-about_personal = ""    # a line about you outside of code
-datastar_extra = ""    # another responsibility or achievement at Datastar
 botryzen_quote = ""
-stage_timeframe = ""   # typical timeframe for each stage
+stage_timeframe = "Each stage usually takes one to two weeks."
 
 # Images: put files in static/images/ and write e.g. "images/pihi.png".
 [images]
@@ -38,28 +36,21 @@ botryzen_before = ""
 botryzen_after = ""
 portrait = ""
 
-# Cards under "My Other Projects". A blank `name` gives a placeholder card;
-# delete the whole [[repos]] block to drop the card.
+# Cards under "My Other Projects". A blank value shows as a placeholder.
 [[repos]]
 name = "life-tracker"
-description = ""
-language = ""
+description = "Tracks workouts, weight, to-dos and habits, and turns the distance you log into virtual walks like Te Araroa."
+language = "TypeScript"
 url = "https://github.com/NyoomNyoom/life-tracker"
 
 [[repos]]
-name = "ring_menu.py"
-description = "A radial launcher menu for the Logitech MX Master 4, built for an enterprise desktop."
+name = "MTG Card tracker"
+description = "A Magic: The Gathering life counter and card collection app, built with .NET MAUI. Still in progress."
+language = "C#"
+url = "https://github.com/NyoomNyoom/MTG-Card-tracker"
+
+[[repos]]
+name = "ConnectFourAI"
+description = "Connect Four with a command-line version, a simple computer opponent and tests around the game logic."
 language = "Python"
-url = ""
-
-[[repos]]
-name = ""
-description = ""
-language = ""
-url = ""
-
-[[repos]]
-name = ""
-description = ""
-language = ""
-url = ""
+url = "https://github.com/NyoomNyoom/ConnectFourAI"

@@ -9,16 +9,9 @@
     <h1>Say<br>kia ora</h1>
     <p class="intro">Whether it’s a website that needs a refresh, a role you think I’d suit, or a question about Pihi — send me a message.</p>
     <dl class="ways">
-      <div>
-        <dt>Email</dt>
-        <dd>
-          {% if contact.email %}
-          <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
-          {% else %}
-          {{ fill("", "EMAIL", "Email address") }}
-          {% endif %}
-        </dd>
-      </div>
+      {% if contact.email %}
+      <div><dt>Email</dt><dd><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></dd></div>
+      {% endif %}
       <div>
         <dt>LinkedIn</dt>
         <dd>

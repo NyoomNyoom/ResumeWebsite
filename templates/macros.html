@@ -7,6 +7,15 @@
 {%- endif %}
 {% endmacro %}
 
+{# A link that is left off the page while its target is blank. #}
+{% macro optional_link(url, text, label, class="") %}
+{% if url %}
+<a class="{{ class }}" href="{{ url }}">{{ text }}</a>
+{%- else %}
+{{ note(label ~ " (left off the site)") }}
+{%- endif %}
+{% endmacro %}
+
 {# An image, or a marked empty frame while there is no file. #}
 {% macro picture(src, alt, placeholder, label, class="") %}
 {% if src %}

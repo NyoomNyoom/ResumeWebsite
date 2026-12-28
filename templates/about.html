@@ -14,9 +14,9 @@
   <div class="stack">
     <h1>Kia ora, <br>I’m Jackson.</h1>
     <p class="lead">I’m a software developer who likes turning repetitive, messy work into things that run themselves.</p>
-    <p class="soft">I studied Computer Science at the University of Otago and now work at Datastar as a Data Operator &amp; Software Developer, building Python automation and AWS infrastructure. Outside work I’m building Pihi and redesigning websites for small businesses. {{ fill(text.about_personal, "A line about you outside of code.", "A line about you outside of code") }}</p>
+    <p class="soft">I studied Computer Science at the University of Otago and now work at Datastar as a Data Operator &amp; Software Developer, building Python automation and AWS infrastructure. Outside work I’m building Pihi and redesigning websites for small businesses. I’m energetic, go-getting and willing to see things through to the end.</p>
     <div class="buttons">
-      {{ ui.link(resume.pdf, "Download résumé (PDF)", "Résumé PDF", "btn btn-ink") }}
+      {{ ui.optional_link(resume.pdf, "Download résumé (PDF)", "Résumé PDF", "btn btn-ink") }}
       {{ ui.link(contact.linkedin_url, "LinkedIn ↗", "LinkedIn link", "btn") }}
     </div>
   </div>
@@ -26,7 +26,9 @@
   <div class="wrap section experience">
     <div>
       <h2 class="h-lg">Experience</h2>
+      {% if resume.pdf %}
       <p class="soft">The short version. The PDF has the details.</p>
+      {% endif %}
     </div>
     <div class="jobs">
       <article>
@@ -37,8 +39,9 @@
           <ul class="ticks">
             <li>Python automation and data pipelines on AWS — Lambda, S3, EventBridge and DynamoDB</li>
             <li>Monitoring and validation tools for automated data runs</li>
-            <li>Contributing to the company’s cyber security initiatives</li>
-            <li>{{ fill(text.datastar_extra, "Another responsibility or achievement", "Another Datastar responsibility or achievement") }}</li>
+            <li>Handling the company’s cyber security initiatives</li>
+            <li>Maintaining an ETL pipeline with an RDS database and a Lambda API</li>
+            <li>Building reliable scrapers and API reporters</li>
           </ul>
         </div>
       </article>

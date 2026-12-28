@@ -69,8 +69,12 @@
       <li><h3>Online store</h3><p>A retail store for home-garden products at RRP, ready to switch on for launch.</p></li>
     </ol>
 
-    <div class="quote case-row">
-      <blockquote>“{{ fill(text.botryzen_quote, "Quote from Botryzen about the project", "Botryzen quote") }}”</blockquote>
+    <div class="{{ "quote " if text.botryzen_quote }}case-row">
+      {% if text.botryzen_quote %}
+      <blockquote>“{{ text.botryzen_quote }}”</blockquote>
+      {% else %}
+      {{ note("Botryzen quote (left off the site)") }}
+      {% endif %}
       <a class="btn btn-white" href="https://botryzen.co.nz">Visit botryzen.co.nz ↗</a>
     </div>
   </div>
@@ -99,7 +103,7 @@
         <p>A modern look for your existing site, on the platform you already use.</p>
         <ul class="ticks">
           <li>Updated colours, type and spacing</li>
-          <li>Up to {{ fill(prices.refresh_pages, "N", "Number of pages in a Refresh") }} pages restyled</li>
+          <li>Up to {{ fill(prices.refresh_pages, "N", "Number of pages in a Refresh") }} distinct pages restyled (10 near-identical pages count as one)</li>
           <li>Phone-friendly layouts</li>
         </ul>
       </div>
@@ -115,7 +119,7 @@
       </div>
       <div class="card price">
         <h3>Rebuild + shop</h3>
-        <p class="amount">from {{ fill(prices.rebuild_shop, "PRICE", "Price: Rebuild + shop") }}</p>
+        <p class="amount">{{ fill(prices.rebuild_shop, "PRICE", "Price: Rebuild + shop") }}</p>
         <p>A custom build or online store, planned and quoted stage by stage.</p>
         <ul class="ticks">
           <li>Online store or quote-request pages</li>

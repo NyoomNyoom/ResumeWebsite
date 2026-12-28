@@ -223,8 +223,9 @@ figcaption { margin-top: 8px; font-size: 13px; font-weight: 700; letter-spacing:
 .steps li:nth-child(even)::before { color: var(--teal); }
 .steps p { color: var(--soft); }
 .label { padding: 8px 14px; background: var(--paper); border: 2px solid var(--ink); font-size: 15px; font-weight: 600; }
+.price { container-type: inline-size; }
 .price h3 { font-size: 32px; }
-.card .amount { color: var(--ink); font: 46px/1.1 var(--display); }
+.card .amount { color: var(--ink); font: clamp(30px, 16cqw, 52px)/1.1 var(--display); }
 .price .ticks { padding-top: 14px; border-top: 1px solid #d5d5d0; color: var(--ink); font-size: 15px; }
 .price-main { box-shadow: 8px 8px 0 var(--pink); }
 .price-main::before { right: 28px; left: auto; margin: 0; transform: rotate(4deg); }
